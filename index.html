@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>YouTube Clone</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-black text-white font-sans">
+
+    <!-- ================= TOP NAVBAR ================= -->
+    <header
+      class="fixed top-0 left-0 right-0 h-14 bg-black flex items-center justify-between px-4 z-50"
+    >
+      <!-- Left -->
+      <div class="flex items-center gap-4">
+        <button class="flex-shrink-0 hover:bg-[#272727] p-2 rounded-full">
+          <span class="material-icons">menu</span>
+        </button>
+
+        <div class="flex items-center gap-1 cursor-pointer">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"
+            class="w-24"
+          />
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="flex items-center gap-3 w-[45%]">
+        <div
+          class="flex flex-1 border border-[#303030] rounded-full overflow-hidden"
+        >
+          <input
+            type="text"
+            placeholder="Search"
+            class="bg-black px-4 py-2 flex-1 outline-none"
+          />
+
+          <button class=" flex-shrink-0 bg-[#222222] px-6">
+            <span class="material-icons">search</span>
+          </button>
+        </div>
+
+        <button class="flex-shrink-0 bg-[#222222] p-2 rounded-full">
+          <span class="material-icons">mic</span>
+        </button>
+      </div>
+
+      <!-- Right -->
+      <div class="flex items-center gap-4">
+        <button
+          class="flex-shrink-0 bg-[#222222] px-4 py-2 rounded-full flex items-center gap-2"
+        >
+          <span class="material-icons">add</span>
+          <span>Create</span>
+        </button>
+
+        <button class=" flex-shrink-0 relative">
+          <span class="material-icons">notifications</span>
+
+          <span
+            class="absolute -top-2 -right-2 bg-red-600 text-xs px-1 rounded-full"
+          >
+            9+
+          </span>
+        </button>
+
+        <div
+          class="w-9 h-9 rounded-full bg-gray-500 flex items-center justify-center"
+        >
+          E
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+  <aside
+  class="fixed top-0 left-0 h-screen w-60 bg-black border-r border-[#222]
+  -translate-x-full md:translate-x-0 transition-transform duration-300 z-50"
+>
+  <div class="p-3">
+    <!-- Main Links -->
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl bg-[#272727] mb-1"
+    >
+      <span class="material-icons">home</span>
+      <span class="text-sm font-medium">Home</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727] mb-1"
+    >
+      <span class="material-icons">smart_display</span>
+      <span class="text-sm font-medium">Shorts</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">subscriptions</span>
+      <span class="text-sm font-medium">Subscriptions</span>
+    </a>
+
+    <hr class="border-[#272727] my-4" />
+
+    <!-- You -->
+    <div class="px-3 mb-3">
+      <h2 class="font-semibold text-white flex items-center gap-1">
+        You
+        <span class="material-icons text-base">chevron_right</span>
+      </h2>
+    </div>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">history</span>
+      <span class="text-sm">History</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">playlist_play</span>
+      <span class="text-sm">Playlists</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">smart_display</span>
+      <span class="text-sm">Your videos</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">watch_later</span>
+      <span class="text-sm">Watch later</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">thumb_up</span>
+      <span class="text-sm">Liked videos</span>
+    </a>
+
+    <hr class="border-[#272727] my-4" />
+
+    <!-- Subscriptions -->
+    <div class="px-3 mb-3">
+      <h2 class="font-semibold text-white">Subscriptions</h2>
+    </div>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">CodeWithHarry</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">MrBeast</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">Traversy Media</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">FreeCodeCamp</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">Fireship</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">Tech Burner</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-4 px-3 py-2 rounded-xl hover:bg-[#272727]"
+    >
+      <img
+        src="images/images.jpeg"
+        class="w-7 h-7 rounded-full object-cover"
+      />
+      <span class="text-sm">Programming Hub</span>
+    </a>
+
+    <hr class="border-[#272727] my-4" />
+
+    <!-- Explore -->
+    <div class="px-3 mb-3">
+      <h2 class="font-semibold text-white">Explore</h2>
+    </div>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">trending_up</span>
+      <span class="text-sm">Trending</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">shopping_bag</span>
+      <span class="text-sm">Shopping</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">music_note</span>
+      <span class="text-sm">Music</span>
+    </a>
+
+    <a
+      href="#"
+      class="flex items-center gap-5 px-3 py-3 rounded-xl hover:bg-[#272727]"
+    >
+      <span class="material-icons">movie</span>
+      <span class="text-sm">Movies</span>
+    </a>
+  </div>
+</aside>>
+
+    <!-- ================= CATEGORY BAR ================= -->
+ <div
+  class="fixed top-14 left-0 md:left-60 right-0 bg-black z-40 px-3 py-3
+  flex gap-3 overflow-x-auto whitespace-nowrap border-b border-[#222]"
+>
+  <button
+    class=" flex-shrink-0 bg-white text-black px-4 py-2 rounded-lg text-sm font-medium hover:opacity-80 active:scale-95 transition duration-200"
+  >
+    All
+  </button>
+
+  <button
+    class="flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    Music
+  </button>
+
+  <button
+    class=" flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    Gaming
+  </button>
+
+  <button
+    class=" flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    Coding
+  </button>
+
+  <button
+    class=" flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    AI
+  </button>
+
+  <button
+    class=" flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    Podcasts
+  </button>
+
+  <button
+    class="flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    Live
+  </button>
+
+  <button
+    class=" flex-shrink-0bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    JavaScript
+  </button>
+
+  <button
+    class="flex-shrink-0 bg-[#272727] hover:bg-[#3a3a3a] px-4 py-2 rounded-lg text-sm active:scale-95 transition duration-200"
+  >
+    Tailwind CSS
+  </button>
+</div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="pt-32 px-4 md:ml-60">
+
+      <!-- VIDEO GRID -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"
+      >
+
+        <!-- CARD -->
+       <div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+          <div class="relative">
+            <img
+              src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+              class="w-full h-44 object-cover rounded-xl"
+            />
+
+            <span
+              class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+            >
+              9:22
+            </span>
+          </div>
+
+          <div class="flex gap-3 mt-3">
+            <img
+              src="images/images.jpeg"
+              class="w-9 h-9 rounded-full"
+            />
+
+            <div>
+              <h3 class="font-semibold text-[15px] line-clamp-2">
+                Top 10 VS Code Extensions for Developers
+              </h3>
+
+              <p class="text-sm text-gray-400 mt-1">
+                Dev Simplified
+              </p>
+
+              <p class="text-sm text-gray-400">
+                250K views • 3 months ago
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+       <div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+          <div class="relative">
+            <img
+              src="https://img.youtube.com/vi/e-ORhEE9VVg/maxresdefault.jpg"
+              class="w-full h-44 object-cover rounded-xl"
+            />
+
+            <span
+              class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+            >
+              5:50
+            </span>
+          </div>
+
+          <div class="flex gap-3 mt-3">
+            <img
+              src="images/images.jpeg"
+              class="w-9 h-9 rounded-full"
+            />
+
+            <div>
+              <h3 class="font-semibold text-[15px] line-clamp-2">
+                Taylor Swift - Blank Space
+              </h3>
+
+              <p class="text-sm text-gray-400 mt-1">
+                Taylor Swift
+              </p>
+
+              <p class="text-sm text-gray-400">
+                3.4B views • 8 years ago
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 7 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span
+      class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+    >
+      9:22
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Top 10 VS Code Extensions
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Dev Simplified</p>
+
+      <p class="text-sm text-gray-400">
+        250K views • 3 months ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 8 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/aqz-KE-bpKQ/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span
+      class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+    >
+      2:10
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Amazing Drone Footage 4K
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Drone World</p>
+
+      <p class="text-sm text-gray-400">
+        5M views • 1 year ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 9 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/e-ORhEE9VVg/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span
+      class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+    >
+      5:50
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Taylor Swift - Blank Space
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Taylor Swift</p>
+
+      <p class="text-sm text-gray-400">
+        3.4B views • 8 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 10 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/tgbNymZ7vqY/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span
+      class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+    >
+      15:30
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        HTML & CSS Full Course
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">FreeCodeCamp</p>
+
+      <p class="text-sm text-gray-400">
+        1.1M views • 1 year ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 11 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/ScMzIvxBSi4/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      6:20
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Chill Lofi Beats to Study To
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Lofi Girl</p>
+
+      <p class="text-sm text-gray-400">
+        12M views • 4 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 12 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/M7lc1UVf-VE/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      18:40
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        YouTube API Tutorial for Beginners
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Tech With Tim</p>
+
+      <p class="text-sm text-gray-400">
+        340K views • 2 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 13 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/hTWKbfoikeg/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      4:38
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Nirvana - Smells Like Teen Spirit
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Nirvana</p>
+
+      <p class="text-sm text-gray-400">
+        1.7B views • 12 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 14 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/rYEDA3JcQqw/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      4:55
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Adele - Rolling in the Deep
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Adele</p>
+
+      <p class="text-sm text-gray-400">
+        2.2B views • 13 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 15 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/C0DPdy98e4c/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      11:00
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Tailwind CSS Crash Course
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Traversy Media</p>
+
+      <p class="text-sm text-gray-400">
+        670K views • 2 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 16 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/y6120QOlsfU/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      10:00
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Epic Sax Guy 10 Hours
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Music Loop</p>
+
+      <p class="text-sm text-gray-400">
+        88M views • 10 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 17 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/oHg5SJYRHA0/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      7:15
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Building a Full Stack App
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">CodeWithHarry</p>
+
+      <p class="text-sm text-gray-400">
+        540K views • 7 months ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 18 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      4:13
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        PSY - Gangnam Style
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">OfficialPSY</p>
+
+      <p class="text-sm text-gray-400">
+        5B views • 11 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 19 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/kXYiU_JCYtU/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      3:20
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Linkin Park - Numb
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Linkin Park</p>
+
+      <p class="text-sm text-gray-400">
+        2.1B views • 15 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 20 -->
+<div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+  <div class="relative">
+    <img
+      src="https://img.youtube.com/vi/60ItHLz5WEA/maxresdefault.jpg"
+      class="w-full h-44 object-cover rounded-xl"
+    />
+
+    <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded">
+      3:32
+    </span>
+  </div>
+
+  <div class="flex gap-3 mt-3">
+    <img src="images/images.jpeg" class="w-9 h-9 rounded-full" />
+
+    <div>
+      <h3 class="font-semibold text-[15px] line-clamp-2">
+        Alan Walker - Faded
+      </h3>
+
+      <p class="text-sm text-gray-400 mt-1">Alan Walker</p>
+
+      <p class="text-sm text-gray-400">
+        3.7B views • 8 years ago
+      </p>
+    </div>
+  </div>
+</div>
+
+        <!-- CARD -->
+        <div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+          <div class="relative">
+            <img
+              src="https://img.youtube.com/vi/C0DPdy98e4c/maxresdefault.jpg"
+              class="w-full h-44 object-cover rounded-xl"
+            />
+
+            <span
+              class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+            >
+              11:00
+            </span>
+          </div>
+
+          <div class="flex gap-3 mt-3">
+            <img
+              src="images/images.jpeg"
+              class="w-9 h-9 rounded-full"
+            />
+
+            <div>
+              <h3 class="font-semibold text-[15px] line-clamp-2">
+                Tailwind CSS Crash Course
+              </h3>
+
+              <p class="text-sm text-gray-400 mt-1">
+                Traversy Media
+              </p>
+
+              <p class="text-sm text-gray-400">
+                670K views • 2 years ago
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="cursor-pointer transform hover:scale-[1.03] hover:shadow-lg hover:shadow-black/50 transition duration-300 rounded-2xl hover:bg-[#111] p-2">
+          <div class="relative">
+            <img
+              src="https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg"
+              class="w-full h-44 object-cover rounded-xl"
+            />
+
+            <span
+              class="absolute bottom-2 right-2 bg-black/80 text-xs px-1 rounded"
+            >
+              4:13
+            </span>
+          </div>
+
+          <div class="flex gap-3 mt-3">
+            <img
+              src="images/images.jpeg"
+              class="w-9 h-9 rounded-full"
+            />
+
+            <div>
+              <h3 class="font-semibold text-[15px] line-clamp-2">
+                PSY - Gangnam Style
+              </h3>
+
+              <p class="text-sm text-gray-400 mt-1">
+                OfficialPSY
+              </p>
+
+              <p class="text-sm text-gray-400">
+                5B views • 11 years ago
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </body>
+</html>
